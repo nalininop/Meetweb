@@ -1,0 +1,1 @@
+{ "name": "meetly", "version": "1.0.0", "description": "Online meeting app: video, chat, screen share", "main": "server.js", "scripts": { "start": "node server.js" }, "engines": { "node": ">=16" } }

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meetly - Online meetings</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<section id="home" class="screen">
+  <div class="home-card">
+    <div class="logo">● Meetly</div>
+    <h1>Video meetings for everyone</h1>
+    <p class="muted">Free, no sign-up. Video, chat, screen sharing, recording and more.</p>
+    <div class="row">
+      <button id="newMeeting" class="btn primary big">New meeting</button>
+    </div>
+    <div class="or">or join with a code</div>
+    <form id="joinForm" class="row">
+      <input id="joinCode" placeholder="Enter meeting code" autocomplete="off" maxlength="64">
+      <button class="btn big" type="submit">Join</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ LOBBY ============ -->
+<section id="lobby" class="screen hidden">
+  <div class="lobby-wrap">
+    <div class="preview">
+      <video id="previewVideo" autoplay muted playsinline></video>
+      <div id="previewOff" class="avatar-big hidden"></div>
+      <div class="preview-controls">
+        <button id="pvMic" class="round" title="Microphone">🎤</button>
+        <button id="pvCam" class="round" title="Camera">📷</button>
+      </div>
+    </div>
+    <div class="lobby-side">
+      <h2>Ready to join?</h2>
+      <p class="muted" id="lobbyRoom"></p>
+      <label>Your name</label>
+      <input id="nameInput" maxlength="40" placeholder="Your name">
+      <div class="row2">
+        <div><label>Camera</label><select id="camSelect"></select></div>
+        <div><label>Microphone</label><select id="micSelect"></select></div>
+      </div>
+      <div id="lobbyError" class="error hidden"></div>
+      <button id="joinBtn" class="btn primary big">Join now</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEETING ============ -->
+<section id="meeting" class="screen hidden">
+  <header class="topbar">
+    <div class="tb-left"><span class="logo small">● Meetly</span><span id="roomLabel" class="pill"></span><span id="lockIcon" class="pill hidden">🔒 Locked</span></div>
+    <div class="tb-right"><span id="recBadge" class="pill rec hidden">● REC <span id="recTime">00:00</span></span><span id="clock" class="muted"></span>
+      <button id="layoutBtn" class="btn ghost" title="Toggle layout">▦ Grid</button></div>
+  </header>
+
+  <main class="stage-wrap">
+    <div id="stage" class="stage grid"></div>
+    <aside id="side" class="side hidden">
+      <div class="tabs">
+        <button data-tab="chat" class="tab active">Chat <span id="chatBadge" class="badge hidden">0</span></button>
+        <button data-tab="people" class="tab">People <span id="peopleCount" class="badge neutral">1</span></button>
+        <button id="closeSide" class="x">✕</button>
+      </div>
+      <div id="chatPane" class="pane">
+        <div id="messages" class="messages"></div>
+        <div id="typing" class="typing"></div>
+        <div class="composer">
+          <select id="chatTo"><option value="">Everyone</option></select>
+          <div class="cinput">
+            <button id="emojiBtn" class="icon" title="Emoji">😊</button>
+            <input id="chatInput" placeholder="Send a message" maxlength="2000" autocomplete="off">
+            <label class="icon" title="Share a file (max 2MB)">📎<input id="fileInput" type="file" hidden></label>
+            <button id="sendBtn" class="icon send" title="Send">➤</button>
+          </div>
+          <div id="emojiPicker" class="emoji-picker hidden"></div>
+        </div>
+      </div>
+      <div id="peoplePane" class="pane hidden">
+        <div id="hostTools" class="host-tools hidden">
+          <button id="muteAllBtn" class="btn small">🔇 Mute all</button>
+          <button id="lockBtn" class="btn small">🔒 Lock meeting</button>
+          <button id="endAllBtn" class="btn small danger">End for all</button>
+        </div>
+        <ul id="peopleList" class="people"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="controls">
+    <button id="micBtn" class="ctl" title="Mute / unmute (M)"><span class="ic">🎤</span><span class="lb">Mic</span></button>
+    <button id="camBtn" class="ctl" title="Camera on/off (V)"><span class="ic">📷</span><span class="lb">Camera</span></button>
+    <button id="shareBtn" class="ctl" title="Share screen (S)"><span class="ic">🖥️</span><span class="lb">Share</span></button>
+    <button id="handBtn" class="ctl" title="Raise hand (H)"><span class="ic">✋</span><span class="lb">Hand</span></button>
+    <div class="ctl-wrap">
+      <button id="reactBtn" class="ctl" title="Reactions"><span class="ic">😀</span><span class="lb">React</span></button>
+      <div id="reactMenu" class="react-menu hidden"></div>
+    </div>
+    <button id="recBtn" class="ctl" title="Record meeting"><span class="ic">⏺️</span><span class="lb">Record</span></button>
+    <button id="chatBtn" class="ctl" title="Chat (C)"><span class="ic">💬</span><span class="lb">Chat</span></button>
+    <button id="inviteBtn" class="ctl" title="Copy invite link"><span class="ic">🔗</span><span class="lb">Invite</span></button>
+    <button id="leaveBtn" class="ctl leave" title="Leave"><span class="ic">📞</span><span class="lb">Leave</span></button>
+  </footer>
+</section>
+
+<div id="toasts" class="toasts"></div>
+<div id="reactionLayer" class="reaction-layer"></div>
+<script src="/app.js"></script>
+</body>
+</html>
